@@ -41,7 +41,7 @@ class UITests(unittest.TestCase):
         self.page.get_by_role("button", name="Sign in", exact=True).click()
         self.page.locator("#login-dialog").get_by_label("Email", exact=True).fill("tester@example.com")
         self.page.locator("#login-dialog").get_by_label("Password").fill(password)
-        self.page.locator("#login-form").get_by_role("button", name="Sign in").click()
+        self.page.locator("#login-form").get_by_role("button", name="Sign in", exact=True).click()
 
     def add_notebook(self):
         self.page.get_by_role("button", name="Add Studio Notebook to cart").click()
