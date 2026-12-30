@@ -1,5 +1,9 @@
 # QAStore Automation
 
+**[Live demo](https://bhardwajdevishika-sys.github.io/QAStore-Automation/)** · [Initial test execution dashboard](https://bhardwajdevishika-sys.github.io/QAStore-Automation/test-report.html) · [CI runs](https://github.com/bhardwajdevishika-sys/QAStore-Automation/actions)
+
+The GitHub Pages demo uses an in-browser mock API for login, cart and checkout. It does not deploy the Python backend or transmit customer data. Run the original app locally to test the real REST API.
+
 A self-contained QA engineering portfolio project built around a simulated e-commerce storefront. It combines API testing, end-to-end browser automation, regression testing, manual QA documentation and CI reporting.
 
 > **Practice environment:** All products, credentials and orders are fictional. No real payments or customer data. The login system is a teaching stub, not production authentication.
