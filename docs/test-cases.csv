@@ -1,0 +1,24 @@
+Case ID,Type,Scenario,Steps,Expected,Priority
+API-01,API,Catalog schema,GET /api/products,HTTP 200; unique IDs; valid inventory,Medium
+API-02,API,Invalid credentials,POST /api/login with incorrect password,HTTP 401 without a token,High
+API-03,API,Unauthenticated checkout,POST /api/checkout without token,HTTP 401,High
+API-04,API,Empty cart,Submit valid customer and empty items,HTTP 400,High
+API-05,API,Out of stock,Submit order for unavailable mouse,HTTP 400,High
+API-06,API,Quantity boundaries,Submit quantities 0; -1; 1.5; true; above stock,HTTP 400 for every invalid quantity,High
+API-07,API,Duplicate product,Submit duplicate notebook entries totaling above stock,HTTP 400,High
+API-08,API,Invalid email,Submit valid cart with malformed email,HTTP 400,High
+API-09,API,Price manipulation,Send forged client total and price,HTTP 201 with server-calculated total of INR 498,High
+API-10,API,Required address,Submit order with whitespace-only address,HTTP 400,High
+API-11,API,Revoked token,Login then logout and reuse token,Logout HTTP 200; checkout HTTP 401,High
+UI-01,UI,Valid login/logout,Sign in with demo account; click Sign out,Sign-in state changes and returns to guest,High
+UI-02,UI,Invalid login,Enter demo email and incorrect password,Invalid credentials feedback appears,High
+UI-03,UI,Search,Search NOTEBOOK then nonexistent term,One notebook result then empty state,Medium
+UI-04,UI,Category and sort,Select Tech then ascending price,Two products with Wireless Mouse first,Medium
+UI-05,UI,Cart totals,Add notebook; increase; decrease; remove,Subtotal 249 then 498 then 249; cart empty,High
+UI-06,UI,Out of stock,Inspect Wireless Mouse add button,Button disabled,High
+UI-07,UI,Guest checkout,Add notebook and open checkout as guest,Sign-in guidance appears,High
+UI-08,UI,End-to-end checkout,Sign in; add notebook; enter delivery details; submit,Order confirmation and cart clears,High
+UI-09,UI,Required checkout fields,Click Place test order with empty form,Checkout remains open; required field invalid,High
+UI-10,UI,Inventory limit,Add headphones and increase to stock limit,Quantity 3 and increase disabled,High
+UI-11,UI,Mobile responsive flow,Set 390x844 viewport; add notebook; open cart,No horizontal overflow and cart visible,Medium
+UI-12,UI,Keyboard dialog,Focus Sign in; press Enter; press Escape,Dialog opens then closes and focus is restored,Medium
